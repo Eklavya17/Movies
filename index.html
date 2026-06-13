@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CineScope</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="CineScope home">
+        <span class="brand-mark">CS</span>
+        <span>CineScope</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#home">Search</a>
+        <a href="#player-title">Player</a>
+        <a href="#settings-title">Controls</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="search-home" id="home" aria-labelledby="search-title">
+        <div class="search-copy">
+          <p class="eyebrow">Name lookup</p>
+          <h1 id="search-title">Find a movie or TV series</h1>
+        </div>
+
+        <form id="searchForm" class="search-form">
+          <fieldset class="control-group search-tabs">
+            <legend>Search type</legend>
+            <div class="segmented-control">
+              <label>
+                <input type="radio" name="searchType" value="multi" checked>
+                <span>All</span>
+              </label>
+              <label>
+                <input type="radio" name="searchType" value="movie">
+                <span>Movies</span>
+              </label>
+              <label>
+                <input type="radio" name="searchType" value="tv">
+                <span>TV</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="search-row">
+            <label class="field search-field" for="searchQuery">
+              <span>Title</span>
+              <input id="searchQuery" name="searchQuery" autocomplete="off" placeholder="Search by name">
+            </label>
+            <button class="primary-button search-button" type="submit">Search</button>
+          </div>
+
+          <div class="search-status" id="searchStatus" role="status">Search movie or TV names. No API key required.</div>
+          <ol id="searchResults" class="search-results"></ol>
+
+          <div class="selected-call" id="selectedCallBox" hidden>
+            <span>Selected embed call</span>
+            <code id="selectedCall"></code>
+          </div>
+        </form>
+      </section>
+
+      <section class="workspace-grid" aria-label="Player workspace">
+        <section class="player-panel" aria-labelledby="player-title">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Playback</p>
+              <h2 id="player-title">Player</h2>
+            </div>
+            <a class="open-link" id="openLink" href="#" target="_blank" rel="noreferrer">Open full</a>
+          </div>
+
+          <div class="status" id="status" role="status">Ready</div>
+
+          <div class="preview-frame" id="previewFrame">
+            <iframe
+              id="player"
+              title="Player preview"
+              src="https://www.vidking.net/embed/movie/1078605"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <section class="output-grid" aria-label="Generated embed details">
+            <div class="output-box">
+              <div class="output-head">
+                <label for="generatedUrl">Generated URL</label>
+                <button class="copy-button" type="button" data-copy-target="generatedUrl">Copy URL</button>
+              </div>
+              <textarea id="generatedUrl" readonly rows="2"></textarea>
+            </div>
+
+            <div class="output-box">
+              <div class="output-head">
+                <label for="generatedHtml">HTML Code</label>
+                <button class="copy-button" type="button" data-copy-target="generatedHtml">Copy HTML</button>
+              </div>
+              <textarea id="generatedHtml" readonly rows="4"></textarea>
+            </div>
+          </section>
+        </section>
+
+        <aside class="settings-panel" aria-labelledby="settings-title">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Configuration</p>
+              <h2 id="settings-title">Controls</h2>
+            </div>
+          </div>
+
+          <form id="builderForm" novalidate>
+            <fieldset class="control-group">
+              <legend>Media type</legend>
+              <div class="segmented-control">
+                <label>
+                  <input type="radio" name="mediaType" value="movie" checked>
+                  <span>Movie</span>
+                </label>
+                <label>
+                  <input type="radio" name="mediaType" value="tv">
+                  <span>TV Series</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="field" for="tmdbId">
+              <span>TMDB ID</span>
+              <input id="tmdbId" name="tmdbId" inputmode="numeric" autocomplete="off" value="1078605">
+            </label>
+
+            <div class="tv-fields" id="tvFields" hidden>
+              <label class="field" for="season">
+                <span>Season</span>
+                <input id="season" name="season" type="number" min="1" step="1" value="1">
+              </label>
+              <label class="field" for="episode">
+                <span>Episode</span>
+                <input id="episode" name="episode" type="number" min="1" step="1" value="1">
+              </label>
+            </div>
+
+            <fieldset class="control-group">
+              <legend>Color</legend>
+              <div class="color-row">
+                <input id="colorPicker" type="color" value="#0dcaf0" aria-label="Player color picker">
+                <label class="field compact" for="colorText">
+                  <span>Hex</span>
+                  <input id="colorText" name="colorText" autocomplete="off" placeholder="optional" maxlength="7">
+                </label>
+              </div>
+              <div class="swatches" aria-label="Preset colors">
+                <button type="button" class="swatch" style="--swatch: #00bcd4" data-color="00bcd4" aria-label="Aqua"></button>
+                <button type="button" class="swatch" style="--swatch: #e50914" data-color="e50914" aria-label="Red"></button>
+                <button type="button" class="swatch" style="--swatch: #ffb000" data-color="ffb000" aria-label="Gold"></button>
+                <button type="button" class="swatch" style="--swatch: #30d158" data-color="30d158" aria-label="Green"></button>
+                <button type="button" class="swatch" style="--swatch: #7c5cff" data-color="7c5cff" aria-label="Violet"></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend>Features</legend>
+              <label class="toggle">
+                <input id="autoPlay" name="autoPlay" type="checkbox">
+                <span>Auto Play</span>
+              </label>
+              <label class="toggle tv-only">
+                <input id="nextEpisode" name="nextEpisode" type="checkbox">
+                <span>Next Episode Button</span>
+              </label>
+              <label class="toggle tv-only">
+                <input id="episodeSelector" name="episodeSelector" type="checkbox">
+                <span>Episode Selector</span>
+              </label>
+            </fieldset>
+
+            <label class="field" for="progress">
+              <span>Start time, seconds</span>
+              <input id="progress" name="progress" type="number" min="0" step="1" placeholder="0">
+            </label>
+
+            <div class="form-actions">
+              <button class="secondary-button" id="sampleMovie" type="button">Sample Movie</button>
+              <button class="secondary-button" id="sampleTv" type="button">Sample TV</button>
+            </div>
+          </form>
+
+          <section class="events-panel" aria-labelledby="events-title">
+            <div class="events-head">
+              <h2 id="events-title">Player Events</h2>
+              <button class="clear-button" id="clearEvents" type="button">Clear</button>
+            </div>
+            <ol id="eventLog" class="event-log">
+              <li>No player events yet.</li>
+            </ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
